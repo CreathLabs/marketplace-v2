@@ -25,61 +25,24 @@ const mnemonic = process.env.MNEMONIC;
  * @type import('hardhat/config').HardhatUserConfig
  */
 module.exports = {
-  solidity: "0.8.4",
-  settings: {
-    optimizer: {
-      enabled: true,
-      runs: 200,
+  solidity: {
+    version: "0.8.19",
+    settings: {
+      optimizer: {
+        enabled: true,
+        runs: 200,
+      },
     },
   },
   networks: {
-    goerli: {
-      url: "https://rpc.sepolia.org",
-      chainId: 11155111,
-      accounts: {
-        mnemonic,
-        path: "m/44'/60'/0'/0",
-        inittialIndex: 0,
-        count: 10,
-      },
-    },
-    polygon: {
-      url: "https://polygon-rpc.com",
-      chainId: 137,
-      accounts: {
-        mnemonic,
-        path: "m/44'/60'/0'/0",
-        inittialIndex: 0,
-        count: 10,
-      },
-    },
-    localhost: {
-      url: `http://localhost:8545`,
-      accounts: {
-        mnemonic,
-        path: "m/44'/60'/0'/0",
-        inittialIndex: 0,
-        count: 10,
-      },
-      timeout: 150000,
-    },
-    mainnet: {
-      url: "https://eth.llamarpc.com",
-      chainId: 1,
-      accounts: {
-        mnemonic,
-        path: "m/44'/60'/0'/0",
-        inittialIndex: 1,
-        count: 10,
-      },
-    },
     hardhat: {
-      accounts: {
-        mnemonic,
-        path: "m/44'/60'/0'/0",
-        inittialIndex: 0,
-        count: 10,
-      },
+      // Use default accounts for testing
+    },
+    baseSepolia: {
+      url: "https://sepolia.base.org",
+      chainId: 84532,
+      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      gasPrice: 1000000000, // 1 gwei
     },
   },
   gasReporter: {
